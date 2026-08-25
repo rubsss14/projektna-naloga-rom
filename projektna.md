@@ -10,7 +10,8 @@ Aplikacija bo omogočala delo s prometnimi omrežji, izračun poti med točkami 
 Namen naloge je prikazati uporabo matematičnih metod in algoritmov pri reševanju problemov v prometu
 ter njihovo praktično uporabnost.
 
-Analiza prometnega omrežja Ljubljane in izračun najkrajših poti
+
+Povezava do videoposnetka (Analiza prometnega omrežja Ljubljane in izračun najkrajših poti):
 https://youtu.be/1xxD_42EuxY
 
 Reuben Wheeler, Aplikativna Matematika
