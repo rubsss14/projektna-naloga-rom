@@ -1,0 +1,690 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     27835,        682]
+NotebookOptionsPosition[     26402,        646]
+NotebookOutlinePosition[     26823,        663]
+CellTagsIndexPosition[     26780,        660]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+Analiza prometnega omre\[ZHacek]ja Ljubljane in izra\[CHacek]un najkraj\
+\[SHacek]ih poti\
+\>", "Title",
+ CellChangeTimes->{
+  3.9964120396125393`*^9},ExpressionUUID->"fd3eec2c-93b8-d248-b427-\
+3ecf4f677071"],
+
+Cell[CellGroupData[{
+
+Cell["1. Definicija omre\[ZHacek]ja in priprava podatkov", "Section",
+ CellChangeTimes->{
+  3.996412095158287*^9},ExpressionUUID->"0ac8ce5b-85f0-f34c-a27a-\
+34f3173c3228"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"SetOptions", "[", 
+   RowBox[{
+    RowBox[{"EvaluationNotebook", "[", "]"}], ",", 
+    RowBox[{"Autosave", "->", "True"}]}], "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"mesta", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Ljubljana\>\"", 
+        ",", "\"\<\[CapitalSHacek]i\[SHacek]ka\>\""}], "]"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Ljubljana\>\"", ",", "\"\<Be\[ZHacek]igrad\>\""}], "]"}], 
+      ",", "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Ljubljana\>\"", ",", "\"\<Center\>\""}], "]"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<\[CapitalSHacek]i\[SHacek]ka\>\"", 
+        ",", "\"\<Koseze\>\""}], "]"}], ",", "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<\[CapitalSHacek]i\[SHacek]ka\>\"", 
+        ",", "\"\<Vi\[CHacek]\>\""}], "]"}], ",", "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Koseze\>\"", ",", "\"\<Be\[ZHacek]igrad\>\""}], "]"}], ",",
+       "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Be\[ZHacek]igrad\>\"", ",", "\"\<Center\>\""}], "]"}], ",",
+       "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Center\>\"", ",", "\"\<Vi\[CHacek]\>\""}], "]"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Center\>\"", ",", "\"\<Moste\>\""}], "]"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Vi\[CHacek]\>\"", ",", "\"\<Rudnik\>\""}], "]"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"UndirectedEdge", "[", 
+       RowBox[{"\"\<Rudnik\>\"", ",", "\"\<Moste\>\""}], "]"}]}], "}"}]}], 
+   ";"}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"razdalje", "=", 
+    RowBox[{"{", 
+     RowBox[{
+     "2.1", ",", "2.8", ",", "1.5", ",", "1.9", ",", "2.4", ",", "2.2", ",", 
+      "1.7", ",", "2.0", ",", "2.3", ",", "2.5", ",", "2.1"}], "}"}]}], ";"}],
+   "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"graf", "=", 
+   RowBox[{"Graph", "[", 
+    RowBox[{"mesta", ",", 
+     RowBox[{"EdgeWeight", "->", "razdalje"}], ",", 
+     RowBox[{"VertexLabels", "->", "\"\<Name\>\""}], ",", 
+     RowBox[{"VertexSize", "->", "Medium"}], ",", 
+     RowBox[{"GraphLayout", "->", "\"\<SpringEmbedding\>\""}], ",", 
+     RowBox[{"ImageSize", "->", "500"}]}], "]"}]}], ";"}]}], "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"e40bb591-2018-5140-842e-60456f68a516"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. Statisti\[CHacek]na analiza in struktura prometnih povezav", \
+"Section",
+ CellChangeTimes->{
+  3.996412306545374*^9, {3.9964124076383133`*^9, 
+   3.9964124111214085`*^9}},ExpressionUUID->"31f88644-b6e1-e641-916b-\
+4a0f12b02394"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"vsotakm", "[", "seznam_", "]"}], ":=", 
+   RowBox[{"Apply", "[", 
+    RowBox[{"Plus", ",", "seznam"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"stopnje", "=", 
+    RowBox[{"Map", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"VertexDegree", "[", 
+        RowBox[{"graf", ",", "#"}], "]"}], "&"}], ",", 
+      RowBox[{"VertexList", "[", "graf", "]"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{"graf2", "=", 
+  RowBox[{"BarChart", "[", 
+   RowBox[{"stopnje", ",", 
+    RowBox[{"ChartLabels", "->", 
+     RowBox[{"VertexList", "[", "graf", "]"}]}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.9963327956592445`*^9, 3.9963327956748695`*^9}, {
+   3.996333628253437*^9, 3.9963336312699566`*^9}, {3.996377111883877*^9, 
+   3.9963771300559998`*^9}, {3.996377181680422*^9, 3.9963771952740746`*^9}, {
+   3.99637723552392*^9, 3.996377246497263*^9}, {3.9963772827157135`*^9, 
+   3.99637729155941*^9}, {3.9963774026339664`*^9, 3.996377522176653*^9}, {
+   3.996377827541857*^9, 3.996377953682644*^9}, {3.996378023814129*^9, 
+   3.996378048094393*^9}, {3.9963780826909943`*^9, 3.9963780830411053`*^9}, {
+   3.996378160402668*^9, 3.996378160885975*^9}, 3.996378193845726*^9, {
+   3.9963782348198776`*^9, 3.996378327184046*^9}, {3.9963783931033535`*^9, 
+   3.9963783967361145`*^9}, {3.9964113037256546`*^9, 3.996411328923668*^9}, {
+   3.996411597206892*^9, 3.996411770745573*^9}, {3.996411876872074*^9, 
+   3.9964118894713287`*^9}, {3.996411955700388*^9, 3.9964119701328754`*^9}, 
+   3.996412054261339*^9, {3.9964123103578568`*^9, 3.9964123562068367`*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"89740940-75eb-8b48-89c1-8a7eeb1798bb"],
+
+Cell[BoxData[
+ GraphicsBox[{
+   {Opacity[0], 
+    PointBox[{{0.39075018208302986`, 0.}, {8.451201747997086, 0.}}]}, {{}, 
+    {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+     Thickness[Small]}], 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{0.5487982520029133, 0.}, {1.4512017479970867`, 3.}, 
+             "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{7.445910381885824, 
+            26.48159859075954}, {-28.08957849961717, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 3]& ,
+         TagBoxNote->"3"],
+        StyleBox["3", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[3, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{1.5487982520029133`, 0.}, {2.4512017479970867`, 3.},
+              "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{28.263303368797537`, 
+            47.298991577671245`}, {-28.08957849961717, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 3]& ,
+         TagBoxNote->"3"],
+        StyleBox["3", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[3, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{2.5487982520029133`, 0.}, {3.4512017479970867`, 3.},
+              "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{48.83069635570924, 
+            68.36638456458296}, {-28.33957849961717, 49.26526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 3]& ,
+         TagBoxNote->"3"],
+        StyleBox["3", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[3, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{3.5487982520029133`, 0.}, {4.451201747997087, 4.}, 
+             "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{69.89808934262095, 
+            88.93377755149467}, {-53.70785856915315, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 4]& ,
+         TagBoxNote->"4"],
+        StyleBox["4", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[4, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{4.548798252002913, 0.}, {5.451201747997087, 2.}, 
+             "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{90.71548232953266, 
+            109.75117053840637`}, {-2.47129843008117, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 2]& ,
+         TagBoxNote->"2"],
+        StyleBox["2", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[2, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{5.548798252002913, 0.}, {6.451201747997087, 3.}, 
+             "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{111.53287531644438`, 
+            130.5685635253181}, {-28.08957849961717, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 3]& ,
+         TagBoxNote->"3"],
+        StyleBox["3", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[3, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{6.548798252002913, 0.}, {7.451201747997087, 2.}, 
+             "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{132.35026830335607`, 
+            151.3859565122298}, {-2.47129843008117, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 2]& ,
+         TagBoxNote->"2"],
+        StyleBox["2", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[2, {}], "Tooltip"]& ]}, 
+     {RGBColor[1., 0.78, 0.2], EdgeForm[{GrayLevel[0], Opacity[0.644], 
+      Thickness[Small]}], 
+      TagBox[
+       TooltipBox[
+        TagBox[
+         TagBox[
+          DynamicBox[{
+            FEPrivate`If[
+             CurrentValue["MouseOver"], 
+             EdgeForm[{
+               GrayLevel[0.5], 
+               AbsoluteThickness[1.5], 
+               Opacity[0.66]}], {}, {}], 
+            
+            RectangleBox[{7.548798252002913, 0.}, {8.451201747997086, 2.}, 
+             "RoundingRadius" -> 0]},
+           
+           ImageSizeCache->{{153.1676612902678, 
+            172.2033494991415}, {-2.47129843008117, 49.01526170899081}}],
+          "DelayedMouseEffectStyle"],
+         StatusArea[#, 2]& ,
+         TagBoxNote->"2"],
+        StyleBox["2", {}, StripOnInput -> False]],
+       Annotation[#, 
+        Style[2, {}], "Tooltip"]& ]}}, {}, {}}, {}, {}, {}, {}, 
+   StyleBox[
+    StyleBox[{
+      {Thickness[Tiny], 
+       LineBox[{{0.39075018208302986`, 0.}, {8.612410779315367, 0.}}], 
+       StyleBox[{}, "GraphicsLabel",
+        StripOnInput->False]}, 
+      StyleBox[{
+        {Thickness[Tiny], 
+         LineBox[{{0.5487982520029133, 0.}, 
+           Offset[{-1.102182119232618*^-15, -6.}, {0.5487982520029133, 0.}]}],
+          LineBox[{{8.451201747997086, 0.}, 
+           Offset[{-1.102182119232618*^-15, -6.}, {8.451201747997086, 
+            0.}]}], {{}, {}, {}, {}, {}, {}, {}, {}, {
+           LineBox[{{1.4512017479970867`, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {1.4512017479970867`, 
+              0.}]}], LineBox[{{1.5487982520029133`, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {1.5487982520029133`, 
+              0.}]}], LineBox[{{2.4512017479970867`, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {2.4512017479970867`, 
+              0.}]}], LineBox[{{2.5487982520029133`, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {2.5487982520029133`, 
+              0.}]}], 
+           LineBox[{{3.4512017479970867`, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {3.4512017479970867`, 
+              0.}]}], LineBox[{{3.5487982520029133`, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {3.5487982520029133`, 
+              0.}]}], LineBox[{{4.451201747997087, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {4.451201747997087, 
+              0.}]}], LineBox[{{4.548798252002913, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {4.548798252002913, 
+              0.}]}], LineBox[{{5.451201747997087, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {5.451201747997087, 
+              0.}]}], LineBox[{{5.548798252002913, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {5.548798252002913, 
+              0.}]}], LineBox[{{6.451201747997087, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {6.451201747997087, 
+              0.}]}], LineBox[{{6.548798252002913, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {6.548798252002913, 
+              0.}]}], LineBox[{{7.451201747997087, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {7.451201747997087, 
+              0.}]}], LineBox[{{7.548798252002913, 0.}, 
+             Offset[{-7.347880794884119*^-16, -4.}, {7.548798252002913, 
+              0.}]}]}, {}}}, 
+        StyleBox[
+         {Thickness[Tiny], 
+          InsetBox["\<\"Ljubljana\"\>", Offset[{0, -2}, {1., 0.}], NCache[
+           ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"\[CapitalSHacek]i\[SHacek]ka\"\>", 
+           Offset[{0, -2}, {2., 0.}], NCache[
+           ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"Be\[ZHacek]igrad\"\>", Offset[{0, -2}, {3., 0.}], 
+           NCache[ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"Center\"\>", Offset[{0, -2}, {4., 0.}], NCache[
+           ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"Koseze\"\>", Offset[{0, -2}, {5., 0.}], NCache[
+           ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"Vi\[CHacek]\"\>", Offset[{0, -2}, {6., 0.}], NCache[
+           ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"Moste\"\>", Offset[{0, -2}, {7., 0.}], NCache[
+           ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}], 
+          InsetBox["\<\"Rudnik\"\>", Offset[{0, -2}, {7.999999999999999, 0.}],
+            NCache[ImageScaled[{Rational[1, 2], 1}], ImageScaled[{0.5, 1}]], 
+           Automatic, {1, 0}]}, "GraphicsLabel",
+         StripOnInput->False]}, "GraphicsTicks",
+       StripOnInput->False]},
+     Antialiasing->False], "GraphicsAxes",
+    StripOnInput->False]},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{False, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0.39075018208302986`, 0.},
+  CoordinatesToolOptions:>{"DisplayFunction" -> ({
+      Identity[
+       Part[#, 1]], 
+      Identity[
+       Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+      Identity[
+       Part[#, 1]], 
+      Identity[
+       Part[#, 2]]}& )},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  PlotInteractivity:>True,
+  PlotRange->{{All, All}, {All, All}},
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.05]}},
+  Ticks->{None, Automatic}]], "Output",
+ CellChangeTimes->{3.996412372407301*^9, 3.996579537675335*^9},
+ CellLabel->"Out[8]=",ExpressionUUID->"df93d84c-1803-2d4d-8c70-6b2e3f365c03"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. Interaktivna aplikacija za iskanje najkraj\[SHacek]e poti", "Section",
+ CellChangeTimes->{
+  3.996412347692913*^9},ExpressionUUID->"8720164b-ec10-9c43-9e97-\
+0cf91559cf35"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"pot", ",", "razdalja", ",", "poudarjeno"}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"pot", "=", 
+       RowBox[{"FindShortestPath", "[", 
+        RowBox[{"graf", ",", "start", ",", "cilj"}], "]"}]}], ";", 
+      RowBox[{"razdalja", "=", 
+       RowBox[{"GraphDistance", "[", 
+        RowBox[{"graf", ",", "start", ",", "cilj"}], "]"}]}], ";", 
+      RowBox[{"poudarjeno", "=", 
+       RowBox[{"HighlightGraph", "[", 
+        RowBox[{"graf", ",", 
+         RowBox[{"PathGraph", "[", "pot", "]"}], ",", 
+         RowBox[{"GraphHighlightStyle", "->", "\"\<Thick\>\""}]}], "]"}]}], ";",
+       "\[IndentingNewLine]", 
+      RowBox[{"Column", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          
+          RowBox[{"\"\<PROMETNO OMRE\[CapitalZHacek]JE\>\"", ",", "20", ",", 
+           "Bold"}], "]"}], ",", "poudarjeno", ",", "\[IndentingNewLine]", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Najkraj\[SHacek]a pot:\>\"", ",", "16", ",", "Bold"}], 
+          "]"}], ",", "\[IndentingNewLine]", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           RowBox[{"StringRiffle", "[", 
+            RowBox[{"pot", ",", "\"\< \[RightArrow] \>\""}], "]"}], ",", 
+           "14"}], "]"}], ",", "\[IndentingNewLine]", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           RowBox[{"\"\<Skupna razdalja: \>\"", "<>", 
+            RowBox[{"ToString", "[", 
+             RowBox[{"NumberForm", "[", 
+              RowBox[{"razdalja", ",", 
+               RowBox[{"{", 
+                RowBox[{"5", ",", "2"}], "}"}]}], "]"}], "]"}], 
+            "<>", "\"\< km\>\""}], ",", "14"}], "]"}], ",", 
+         "\[IndentingNewLine]", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           RowBox[{"\"\<\[CapitalSHacek]tevilo cestnih odsekov: \>\"", "<>", 
+            RowBox[{"ToString", "[", 
+             RowBox[{
+              RowBox[{"Length", "[", "pot", "]"}], "-", "1"}], "]"}]}], ",", 
+           "14"}], "]"}]}], "}"}], "]"}]}]}], "]"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "start", ",", "\"\<\[CapitalSHacek]i\[SHacek]ka\>\"", 
+       ",", "\"\<Za\[CHacek]etna to\[CHacek]ka\>\""}], "}"}], ",", 
+     RowBox[{"VertexList", "[", "graf", "]"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "cilj", ",", "\"\<Rudnik\>\"", 
+       ",", "\"\<Kon\[CHacek]na to\[CHacek]ka\>\""}], "}"}], ",", 
+     RowBox[{"VertexList", "[", "graf", "]"}]}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9963327956592445`*^9, 3.9963327956748695`*^9}, {
+   3.996333628253437*^9, 3.9963336312699566`*^9}, {3.996377111883877*^9, 
+   3.9963771300559998`*^9}, {3.996377181680422*^9, 3.9963771952740746`*^9}, {
+   3.99637723552392*^9, 3.996377246497263*^9}, {3.9963772827157135`*^9, 
+   3.99637729155941*^9}, {3.9963774026339664`*^9, 3.996377522176653*^9}, {
+   3.996377827541857*^9, 3.996377953682644*^9}, {3.996378023814129*^9, 
+   3.996378048094393*^9}, {3.9963780826909943`*^9, 3.9963780830411053`*^9}, {
+   3.996378160402668*^9, 3.996378160885975*^9}, 3.996378193845726*^9, {
+   3.9963782348198776`*^9, 3.996378327184046*^9}, {3.9963783931033535`*^9, 
+   3.9963783967361145`*^9}, {3.9964113037256546`*^9, 3.996411328923668*^9}, {
+   3.996411597206892*^9, 3.996411770745573*^9}, {3.996411876872074*^9, 
+   3.9964118894713287`*^9}, {3.996411955700388*^9, 3.9964119701328754`*^9}, 
+   3.996412054261339*^9, {3.9964123103578568`*^9, 3.996412352916668*^9}, 
+   3.99658098742054*^9},ExpressionUUID->"b4185cb4-0a50-f645-b5dd-\
+a1cf26315a20"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`cilj$$ = "Rudnik", $CellContext`start$$ = 
+    "\[CapitalSHacek]i\[SHacek]ka", Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`start$$], "\[CapitalSHacek]i\[SHacek]ka", 
+       "Za\[CHacek]etna to\[CHacek]ka"}, {
+      "Ljubljana", "\[CapitalSHacek]i\[SHacek]ka", "Be\[ZHacek]igrad", 
+       "Center", "Koseze", "Vi\[CHacek]", "Moste", "Rudnik"}, ControlType -> 
+      PopupMenu}, {{
+       Hold[$CellContext`cilj$$], "Rudnik", "Kon\[CHacek]na to\[CHacek]ka"}, {
+      "Ljubljana", "\[CapitalSHacek]i\[SHacek]ka", "Be\[ZHacek]igrad", 
+       "Center", "Koseze", "Vi\[CHacek]", "Moste", "Rudnik"}, ControlType -> 
+      PopupMenu}}, Typeset`size$$ = {
+    250., {94.18602840403163, 97.05199530602967}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`cilj$$ = "Rudnik", $CellContext`start$$ = 
+        "\[CapitalSHacek]i\[SHacek]ka"}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`pot$, $CellContext`razdalja$, \
+$CellContext`poudarjeno$}, $CellContext`pot$ = 
+         FindShortestPath[$CellContext`graf, $CellContext`start$$, \
+$CellContext`cilj$$]; $CellContext`razdalja$ = 
+         GraphDistance[$CellContext`graf, $CellContext`start$$, \
+$CellContext`cilj$$]; $CellContext`poudarjeno$ = 
+         HighlightGraph[$CellContext`graf, 
+           PathGraph[$CellContext`pot$], GraphHighlightStyle -> "Thick"]; 
+        Column[{
+           Style[
+           "PROMETNO OMRE\[CapitalZHacek]JE", 20, 
+            Bold], $CellContext`poudarjeno$, 
+           Style["Najkraj\[SHacek]a pot:", 16, Bold], 
+           Style[
+            StringRiffle[$CellContext`pot$, " \[RightArrow] "], 14], 
+           Style["Skupna razdalja: " <> ToString[
+              NumberForm[$CellContext`razdalja$, {5, 2}]] <> " km", 14], 
+           Style[
+           "\[CapitalSHacek]tevilo cestnih odsekov: " <> 
+            ToString[Length[$CellContext`pot$] - 1], 14]}]], 
+      "Specifications" :> {{{$CellContext`start$$, 
+          "\[CapitalSHacek]i\[SHacek]ka", "Za\[CHacek]etna to\[CHacek]ka"}, {
+         "Ljubljana", "\[CapitalSHacek]i\[SHacek]ka", "Be\[ZHacek]igrad", 
+          "Center", "Koseze", "Vi\[CHacek]", "Moste", 
+          "Rudnik"}}, {{$CellContext`cilj$$, "Rudnik", 
+          "Kon\[CHacek]na to\[CHacek]ka"}, {
+         "Ljubljana", "\[CapitalSHacek]i\[SHacek]ka", "Be\[ZHacek]igrad", 
+          "Center", "Koseze", "Vi\[CHacek]", "Moste", "Rudnik"}}}, 
+      "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      357.7860443854332, {108.04144832590664`, 110.90741522790468`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{
+  3.996332798936199*^9, 3.9963336352806892`*^9, 3.996377160461733*^9, {
+   3.996378073140915*^9, 3.996378087125433*^9}, 3.9963781654867325`*^9, 
+   3.996378198962528*^9, 3.996378236470295*^9, 3.9963784053675175`*^9, 
+   3.9964113461885986`*^9, 3.9964117755808372`*^9, 3.996412380110058*^9, 
+   3.996579546318819*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"9ef82f83-9989-554a-aa9d-e7c6eeac4ada"]
+}, Open  ]],
+
+Cell[BoxData[" "], "Input",
+ CellChangeTimes->{
+  3.9963345305869656`*^9},ExpressionUUID->"375487df-5580-654a-9857-\
+5b4b3f82864d"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1200, 612.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+Magnification->0.5,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"3234e9d5-5d94-5a4a-8ce6-6c6e83d18b2a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 218, 6, 48, "Title",ExpressionUUID->"fd3eec2c-93b8-d248-b427-3ecf4f677071"],
+Cell[CellGroupData[{
+Cell[819, 32, 171, 3, 33, "Section",ExpressionUUID->"0ac8ce5b-85f0-f34c-a27a-34f3173c3228"],
+Cell[993, 37, 2865, 66, 181, "Input",ExpressionUUID->"e40bb591-2018-5140-842e-60456f68a516"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3895, 108, 238, 5, 33, "Section",ExpressionUUID->"31f88644-b6e1-e641-916b-4a0f12b02394"],
+Cell[CellGroupData[{
+Cell[4158, 117, 1702, 33, 42, "Input",ExpressionUUID->"89740940-75eb-8b48-89c1-8a7eeb1798bb"],
+Cell[5863, 152, 12248, 309, 124, "Output",ExpressionUUID->"df93d84c-1803-2d4d-8c70-6b2e3f365c03"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18160, 467, 181, 3, 33, "Section",ExpressionUUID->"8720164b-ec10-9c43-9e97-0cf91559cf35"],
+Cell[CellGroupData[{
+Cell[18366, 474, 3758, 83, 96, "Input",ExpressionUUID->"b4185cb4-0a50-f645-b5dd-a1cf26315a20"],
+Cell[22127, 559, 4101, 77, 227, "Output",ExpressionUUID->"9ef82f83-9989-554a-aa9d-e7c6eeac4ada"]
+}, Open  ]],
+Cell[26243, 639, 131, 3, 18, "Input",ExpressionUUID->"375487df-5580-654a-9857-5b4b3f82864d"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
